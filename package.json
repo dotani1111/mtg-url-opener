@@ -1,0 +1,18 @@
+{
+  "name": "gcal-mac-opener",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "macOS 上で Google カレンダーの会議 URL を開始数分前に自動で開くローカルツール（OAuth 不要・macOS カレンダー同期を icalBuddy 経由で読む）",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "dry-run": "DRY_RUN=1 tsx src/main.ts",
+    "debug": "DEBUG=1 DRY_RUN=1 tsx src/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

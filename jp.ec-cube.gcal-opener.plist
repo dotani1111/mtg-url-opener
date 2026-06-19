@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>jp.ec-cube.gcal-opener</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/daichi_otani/dev/gcal-mac-opener/run.sh</string>
+  </array>
+
+  <!-- 60 秒ごとに実行（開始 2 分前に開く設定と合わせて精度を出す） -->
+  <key>StartInterval</key>
+  <integer>60</integer>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/daichi_otani/dev/gcal-mac-opener/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/daichi_otani/dev/gcal-mac-opener/launchd.err.log</string>
+</dict>
+</plist>

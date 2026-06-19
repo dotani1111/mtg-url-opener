@@ -39,16 +39,23 @@ async function main(): Promise<void> {
 
   const openedUrls = new Set<string>();
   for (const d of toOpen) {
-    // 同じ URL が複数の予定に出ても 1 回だけ開く。
-    if (!openedUrls.has(d.url)) {
+    // 同じ URL が複数の予定に出た場合、既に開けていれば各予定に印だけ付けて次へ。
+    if (openedUrls.has(d.url)) {
+      opened.set(d.key, d.start.toISOString());
+      continue;
+    }
+    try {
       log(`open [${d.provider}] ${d.title} -> ${d.url}`);
       if (!DRY_RUN) {
         await openUrl(d.url);
       }
       openedUrls.add(d.url);
+      // 開けたものだけ印を付ける。1 件の失敗で後続を巻き込まず、印の取りこぼしも防ぐ。
+      opened.set(d.key, d.start.toISOString());
+    } catch (err) {
+      // 印を付けない → 次の tick で再試行される。
+      log(`WARN: failed to open ${d.url}: ${err instanceof Error ? err.message : String(err)}`);
     }
-    // 開いた印は重複 URL でも各予定に付け、次回以降の再オープンを防ぐ。
-    opened.set(d.key, d.start.toISOString());
   }
 
   // 毎回 1 行残す。launchd 経由でカレンダーが読めているかの確認（心拍）も兼ねる。

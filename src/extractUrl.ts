@@ -13,15 +13,22 @@ function decodeEntities(text: string): string {
 }
 
 // Google カレンダーは外部 URL を https://www.google.com/url?q=<元URL>&... でラップすることがある。
-// q パラメータを取り出して元 URL に戻す（ラップされていなければそのまま返す）。
+// q パラメータを取り出して元 URL に戻す。多重ラップに備えて安定するまで繰り返す
+// （上限を設けて無限ループを防ぐ）。ラップされていなければそのまま返す。
 function unwrapGoogleRedirect(url: string): string {
-  const m = url.match(/^https?:\/\/www\.google\.com\/url\?(?:.*&)?q=([^&]+)/);
-  if (!m) return url;
-  try {
-    return decodeURIComponent(m[1]);
-  } catch {
-    return url;
+  let current = url;
+  for (let i = 0; i < 5; i++) {
+    const m = current.match(/^https?:\/\/www\.google\.com\/url\?(?:[^#]*&)?q=([^&]+)/);
+    if (!m) break;
+    try {
+      const decoded = decodeURIComponent(m[1]);
+      if (decoded === current) break;
+      current = decoded;
+    } catch {
+      break;
+    }
   }
+  return current;
 }
 
 // テキスト中の URL 候補を抽出する。末尾に紛れた句読点・閉じ括弧は落とす。

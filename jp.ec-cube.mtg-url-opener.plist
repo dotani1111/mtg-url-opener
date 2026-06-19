@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- これはテンプレート。__INSTALL_DIR__ を clone 先の絶対パスに置換して
+     ~/Library/LaunchAgents/ に配置する。README の「launchd に登録」を参照。 -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>jp.ec-cube.gcal-opener</string>
+  <string>jp.ec-cube.mtg-url-opener</string>
 
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/daichi_otani/dev/gcal-mac-opener/run.sh</string>
+    <string>__INSTALL_DIR__/run.sh</string>
   </array>
 
   <!-- 60 秒ごとに実行（開始 2 分前に開く設定と合わせて精度を出す） -->
@@ -18,8 +20,8 @@
   <true/>
 
   <key>StandardOutPath</key>
-  <string>/Users/daichi_otani/dev/gcal-mac-opener/launchd.out.log</string>
+  <string>__INSTALL_DIR__/launchd.out.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/daichi_otani/dev/gcal-mac-opener/launchd.err.log</string>
+  <string>__INSTALL_DIR__/launchd.err.log</string>
 </dict>
 </plist>

@@ -1,4 +1,4 @@
-// 会議 URL の判定ルール（元リポジトリ crx-gcal-url-opener の src/config.ts から移植）。
+// 会議 URL の判定ルール。crx-gcal-url-opener (by Leko) を参考にしている（謝辞は LICENSE / README）。
 // 「どのドメインを会議 URL とみなすか」はロジックではなくデータとして外に出しておく。
 export type UrlRule = { readonly test: RegExp; readonly provider: string };
 
@@ -18,8 +18,11 @@ export const urlRules: readonly UrlRule[] = [
 export const config = {
   // 開始の何分前に開くか
   leadMinutes: 2,
-  // 開始時刻を過ぎても、この分数までは開く（スリープ復帰などの取りこぼし救済）
-  graceMinutes: 0,
-  // icalBuddy に渡す対象期間（today = 今日 0:00〜24:00 の予定）
-  calendarSpec: "eventsToday",
+  // 開始時刻を過ぎても、この分数までは開く。launchd の tick は best-effort で
+  // スリープ復帰や高負荷で間引かれるため、窓を 0 にすると 1 回の取りこぼしで恒久的に開かなくなる。
+  graceMinutes: 5,
+  // icalBuddy に渡す対象期間。複数日にまたがる範囲を指定すると icalBuddy が
+  // 常に「日付付き」で出力するため、深夜 0 時台の予定の日付推定が不要になり、
+  // 日付境界をまたぐリード時間でも翌日分を先に拾える。
+  calendarSpec: "eventsToday+1",
 } as const;

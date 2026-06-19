@@ -1,5 +1,5 @@
 {
-  "name": "gcal-mac-opener",
+  "name": "mtg-url-opener",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -8,11 +8,13 @@
     "start": "tsx src/main.ts",
     "dry-run": "DRY_RUN=1 tsx src/main.ts",
     "debug": "DEBUG=1 DRY_RUN=1 tsx src/main.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
   }
 }
